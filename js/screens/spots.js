@@ -114,8 +114,7 @@ function makeDistanceArea(list) {
         const here = { lat: position.coords.latitude, lng: position.coords.longitude };
         
         // 【追加】取得した現在地を localStorage に保存する（別画面に移動しても消えないようにする）
-        localStorage.setItem("togashi_last_lat", here.lat);
-        localStorage.setItem("togashi_last_lng", here.lng);
+        saveLastLocation(here);
 
         showDistances(list, here, status);
       },
@@ -138,10 +137,8 @@ function makeDistanceArea(list) {
   area.appendChild(status);
 
   // 【追加】すでに localStorage に保存された現在地があるか確認し、あれば自動で復元して距離を表示する
-  const savedLat = localStorage.getItem("togashi_last_lat");
-  const savedLng = localStorage.getItem("togashi_last_lng");
-  if (savedLat !== null && savedLng !== null) {
-    const here = { lat: parseFloat(savedLat), lng: parseFloat(savedLng) };
+  const here = loadLastLocation();
+  if (here) {
     // 少し遅れて（または描画直後に）距離を計算して表示
     setTimeout(function () {
       showDistances(list, here, status);
@@ -206,7 +203,7 @@ function renderSpots(root, params) {
   if (hasType) {
     root.appendChild(el("p", typeName + "タイプのあなたへ ・ おすすめを先頭に表示しています", "note"));
   } else {
-    root.appendChild(el("p", "野々市市内の、富樫氏にゆかりのあるスポットです", "note"));
+    root.appendChild(el("p", "富樫氏にゆかりのあるスポットです", "note"));
   }
 
   // 仮データの間だけ出す帯。本物のデータに替えたら data/spots.json の draft を false にする

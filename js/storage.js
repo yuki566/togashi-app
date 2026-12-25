@@ -26,6 +26,28 @@ function loadResult() {
     return null;
   }
 }
+
+// 最後に取得した現在地を保存する（保存できなくても続行する）
+function saveLastLocation(here) {
+  try {
+    localStorage.setItem("togashi_last_lat", here.lat);
+    localStorage.setItem("togashi_last_lng", here.lng);
+  } catch (e) {
+    // 保存できなくても、距離の表示は続ける
+  }
+}
+
+// 保存してある現在地を取り出す（なければ null）
+function loadLastLocation() {
+  try {
+    const lat = parseFloat(localStorage.getItem("togashi_last_lat"));
+    const lng = parseFloat(localStorage.getItem("togashi_last_lng"));
+    return isNaN(lat) || isNaN(lng) ? null : { lat: lat, lng: lng };
+  } catch (e) {
+    return null;
+  }
+}
+
 const STORAGE_KEY_STAMPS =
   "togashi-app:stamps";
 

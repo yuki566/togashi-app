@@ -52,8 +52,16 @@ async function startApp() {
     root.textContent = "";
     root.appendChild(el("p", "データを読み込めませんでした。", "note"));
     root.appendChild(el("p", String(e.message), "note"));
-    root.appendChild(el("p",
-      "※ index.html を直接開くのではなく、VS Code の「Live Server」で開いてください。", "note"));
+    if (location.protocol === "file:") {
+      // 開発中に、index.html を直接開いてしまったとき
+      root.appendChild(el("p",
+        "※ index.html を直接開くのではなく、VS Code の「Live Server」で開いてください。", "note"));
+    } else {
+      root.appendChild(el("p", "通信環境を確認して、もう一度お試しください。", "note"));
+      root.appendChild(el("button", "もう一度読み込む", "btn", function () {
+        location.reload();
+      }));
+    }
   }
 }
 
