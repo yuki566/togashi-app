@@ -3,6 +3,7 @@
 
   表示するもの
     - スポット名、タイプの印
+    - 写真（「額縁」の中に表示。写真が無いスポットでは何も出さない）
     - 公式ページへのリンク（「額縁」の形で表示。URLがまだ無いときは「公式ページは準備中」）
     - 解説・出典・住所（「巻物」の形で表示。空欄のときは「準備中」）
     - 「地図アプリで開く」ボタン（Googleマップへのリンク）
@@ -11,7 +12,8 @@
   params.id   : 表示するスポットのID（例："spot-01"。data/spots.json の id）
   params.type : 診断結果のタイプ名（一覧に戻るときに、おすすめ順を保つために使う）
 
-  写真は使わない（使うことが禁止されたため）。代わりに、スポットの公式ページなどへのリンクを出す。
+  写真は images/ フォルダに、自分たちで撮影したものを入れる（AIで作った画像は使わない）。
+  data/spots.json の photo に、ファイル名（例："spot-02.webp"）を書く。
   data/spots.json の URL に、ページのアドレス（例："https://www.city.nonoichi.lg.jp/..."）を書く。
 */
 
@@ -23,6 +25,19 @@ function makeMapUrl(spot) {
   const base = "https://www.google.com/maps/search/?api=1&query=";
   const place = spot.address ? spot.name + " " + spot.address : spot.name + " 野々市市";
   return base + encodeURIComponent(place);
+}
+
+// 写真の額縁を作る（ファイルが読み込めないときは、額縁ごと消す）
+function makePhotoFrame(spot) {
+  const frame = el("div", null, "frame photo-frame");
+  const img = document.createElement("img");
+  img.src = "images/" + spot.photo;
+  img.alt = spot.name + "の写真";
+  img.addEventListener("error", function () {
+    frame.remove();
+  });
+  frame.appendChild(img);
+  return frame;
 }
 
 // 公式ページへのリンクを、額縁の形で作る（URLが無いときは「準備中」の枠）
@@ -77,6 +92,7 @@ function renderSpotDetail(root, params) {
   });
   root.appendChild(tags);
 
+  if (spot.photo) root.appendChild(makePhotoFrame(spot));
   root.appendChild(makeLinkFrame(spot));
 
   root.appendChild(makeScroll("解説", spot.description));

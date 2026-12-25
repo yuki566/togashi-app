@@ -381,3 +381,12 @@ a.btn { text-decoration: none; margin-top: 8px; }
 @media (prefers-reduced-motion: reduce) {
   .progress-fill { transition: none; }
 }
+
+/* S5：スポット写真の額縁（.frame に重ねて使う） */
+.photo-frame { padding: 6px; }
+.photo-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
