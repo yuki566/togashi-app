@@ -180,7 +180,25 @@ function showDistances(list, here, status) {
   }
 }
 
+// スポットの写真を先に読み込んでおく（詳細画面を開いたとき、すぐに出るようにするため）
+//   一覧を最初に開いたときに1回だけ動く。写真が無いスポットは飛ばす
+let spotImagesPreloaded = false;
+
+function preloadSpotImages() {
+  if (spotImagesPreloaded) return;
+  spotImagesPreloaded = true;
+
+  loadedData.spots.forEach(function (spot) {
+    if (!spot.photo) return;
+
+    const image = new Image();
+    image.src = "images/" + spot.photo;
+  });
+}
+
 function renderSpots(root, params) {
+  preloadSpotImages();
+
   const typeName = params.type;
   const hasType = Boolean(loadedData.types[typeName]);
 
